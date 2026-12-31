@@ -1,25 +1,50 @@
-import logo from './logo.svg';
-import './App.css';
+import { BrowserRouter, Outlet, Routes, Route } from "react-router-dom";
 
-function App() {
+import Login from "./pages/Login";
+import Dashboard from "./pages/Dashboard";
+import Products from "./pages/Products";
+import Inventory from "./pages/Inventory";
+import Billing from "./pages/Billing";
+import Reports from "./pages/Reports";
+import Alerts from "./pages/Alerts";
+import BillHistory from "./pages/BillHistory";
+import Settings from "./pages/Settings";
+import Customers from "./pages/Customers";
+
+import ProtectedRoute from "./components/ProtectedRoute";
+
+import Sidebar from "./components/Sidebar";
+import Navbar from "./components/Navbar";
+import "./styles/Products.css";
+import "./styles/Sidebar.css";
+
+export default function App() {
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
+    <BrowserRouter>
+      <Routes>
+        <Route path="/" element={<Login />} />
+        <Route
+          element={
+            <ProtectedRoute>
+              <Sidebar />
+              <main className="container">
+                <Navbar />
+                <Outlet />
+              </main>
+            </ProtectedRoute>
+          }
         >
-          Learn React
-        </a>
-      </header>
-    </div>
+          <Route path="/dashboard" element={<Dashboard />} />
+          <Route path="/products" element={<Products />} />
+          <Route path="/inventory" element={<Inventory />} />
+          <Route path="/billing" element={<Billing />} />
+          <Route path="/bill-history" element={<BillHistory />} />
+          <Route path="/customers" element={<Customers />} />
+          <Route path="/alerts" element={<Alerts />} />
+          <Route path="/reports" element={<Reports />} />
+          <Route path="/settings" element={<Settings />} />
+        </Route>
+      </Routes>
+    </BrowserRouter>
   );
 }
-
-export default App;

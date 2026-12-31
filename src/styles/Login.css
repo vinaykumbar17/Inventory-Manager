@@ -1,0 +1,182 @@
+.login {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 100dvh;
+  background: white;
+  color: #122238;
+}
+.hero {
+  position: relative;
+  isolation: isolate;
+  background:
+    radial-gradient(ellipse at 50% 43%, #174e55, transparent 64%), #0b2031;
+  color: white;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: clamp(28px, 4vw, 72px);
+}
+.hero:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(#93cfcf55 1px, transparent 1px);
+  background-size: 24px 24px;
+  mask-image: linear-gradient(transparent, black 38%, transparent 88%);
+  z-index: -1;
+}
+.hero .brand svg {
+  color: #54e7cf;
+}
+.art {
+  width: min(100%, 64vh, 580px);
+  margin: 12px auto;
+  position: relative;
+}
+.art > svg {
+  display: block;
+  filter: drop-shadow(0 16px 15px #0002);
+}
+.tag {
+  position: absolute;
+  background: #fff;
+  color: #172f40;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 10px 16px;
+  border-radius: 13px;
+  box-shadow: 0 8px 24px #06142333;
+  font-size: clamp(12px, 1vw, 16px);
+  font-weight: 800;
+  top: 23%;
+  left: 2%;
+}
+.tag svg {
+  color: #078772;
+  background: #d9faf1;
+  border-radius: 50%;
+  padding: 4px;
+  width: 29px;
+  height: 29px;
+}
+.sales {
+  top: 62%;
+  left: auto;
+  right: 0;
+}
+.caption {
+  text-align: center;
+}
+.caption h1 {
+  font-size: clamp(26px, 2.8vw, 48px);
+  margin: 0;
+}
+.caption p {
+  color: #c2d4df;
+  line-height: 1.7;
+  font-size: 16px;
+  margin: 12px 0;
+}
+.access {
+  display: grid;
+  place-items: center;
+  padding: 36px 8%;
+}
+.access form {
+  width: min(100%, 406px);
+  min-width: 0;
+}
+.access .brand {
+  display: none;
+}
+.access h1 {
+  font-size: clamp(32px, 3vw, 44px);
+  margin: 0;
+}
+.access p,
+.access footer {
+  color: #617085;
+  margin: 8px 0 34px;
+  font-size: 16px;
+}
+.access label {
+  display: block;
+  font-weight: 750;
+  margin: 21px 0 8px;
+}
+.access label div,
+.password {
+  display: flex;
+  align-items: center;
+  border: 1px solid #d4dde5;
+  border-radius: 11px;
+  padding: 0 15px;
+  margin-top: 8px;
+  color: #8291a2;
+}
+.access label div:focus-within,
+.password:focus-within {
+  border-color: #008676;
+  box-shadow: 0 0 0 3px #00867618;
+}
+.access input {
+  border: none;
+  background: white;
+  color: #142537;
+  outline: none;
+  min-width: 0;
+  font-size: 16px;
+  font-weight: 500;
+  height: 52px;
+}
+.access svg:not(.brand svg) {
+  flex-shrink: 0;
+  width: 19px;
+}
+.access button[type="button"] {
+  padding: 0;
+  background: none;
+  color: #00786b;
+  min-height: 30px;
+}
+.access .password button {
+  color: #718295;
+}
+.access .forgot {
+  display: flex;
+  margin: 8px 0 0 auto;
+}
+.access button[type="submit"] {
+  width: 100%;
+  margin-top: 24px;
+  height: 53px;
+  font-size: 16px;
+  box-shadow: 0 6px 14px #007e701c;
+}
+.access footer {
+  text-align: center;
+  font-size: 14px;
+  margin: 26px 0 0;
+}
+.access [role="status"] {
+  margin: 14px 0 0;
+  font-size: 14px;
+  color: #85401c;
+}
+@media (max-width: 780px) {
+  .hero {
+    display: none;
+  }
+  .login {
+    display: block;
+  }
+  .access {
+    min-height: 100dvh;
+    padding: 28px 6%;
+  }
+  .access .brand {
+    display: flex;
+    margin-bottom: 48px;
+  }
+}

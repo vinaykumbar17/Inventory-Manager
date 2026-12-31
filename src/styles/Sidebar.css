@@ -1,0 +1,89 @@
+.sidebar {
+  position: fixed;
+  inset: 0 auto 0 0;
+  width: 238px;
+  background: #0c2435;
+  padding: 32px 18px;
+  overflow: auto;
+  color: white;
+  z-index: 4;
+}
+.sidebar .brand {
+  margin: 0 10px 40px;
+}
+.sidebar .brand svg {
+  color: #5ce6ce;
+}
+.sidebar a {
+  display: flex;
+  gap: 14px;
+  color: #bdd0db;
+  align-items: center;
+  text-decoration: none;
+  padding: 14px 16px;
+  border-radius: 10px;
+  font-weight: 650;
+  margin: 5px 0;
+}
+.sidebar a:hover {
+  background: #173749;
+  color: white;
+}
+.sidebar .active {
+  background: #13514f;
+  color: #85f6dd;
+}
+.menu-btn,
+.shade {
+  display: none;
+}
+.navbar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 18px;
+}
+.navbar strong {
+  margin-right: auto;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.navbar button {
+  background: var(--card-bg);
+  color: inherit;
+  border: 1px solid var(--line);
+  padding: 9px;
+}
+.navbar svg {
+  width: 18px;
+}
+@media (max-width: 900px) {
+  .sidebar:not(.open) {
+    display: none;
+  }
+  .sidebar {
+    padding-top: 82px;
+  }
+  .navbar {
+    padding-left: 56px;
+  }
+  .menu-btn {
+    display: flex;
+    position: fixed;
+    top: 16px;
+    left: 14px;
+    z-index: 5;
+    padding: 10px;
+  }
+  .shade {
+    display: block;
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    background: #05182988;
+    z-index: 3;
+  }
+}
